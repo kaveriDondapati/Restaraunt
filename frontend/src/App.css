@@ -1,0 +1,1151 @@
+/* ============================================================================
+   GLOBAL STYLES
+   ============================================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    background: linear-gradient(135deg, #FFF8E7 0%, #FFE4C4 100%);
+}
+
+.app-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    background:#FFF8E7;
+}
+
+/* ============================================================================
+   NAVBAR
+   ============================================================================ */
+
+.navbar {
+    background: linear-gradient(135deg, #8B5A00 0%, #6B4423 100%);
+    color: white;
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow:none;
+            /*0 4px 15px rgba(0, 0, 0, 0.2);*/
+}
+
+.navbar > div {
+    max-width: 7xl;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav-links a,
+.nav-links button {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links button:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.nav-links a.active {
+    background: #D4A574;
+    color: #1a1a1a;
+    font-weight: bold;
+}
+
+.admin-btn {
+    background: #DC2626;
+    padding: 0.6rem 1.2rem;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.admin-btn:hover {
+    background: #FF6B6B;
+}
+
+/* ============================================================================
+   BUTTONS
+   ============================================================================ */
+
+.btn {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #D4A574 0%, #B8956A 100%);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(212, 165, 116, 0.3);
+}
+
+.btn-secondary {
+    background: white;
+    color: #8B5A00;
+    border: 2px solid #D4A574;
+}
+
+.btn-secondary:hover {
+    background: #FFF8E7;
+}
+
+/* ============================================================================
+   HERO SECTION
+   ============================================================================ */
+
+.hero {
+    text-align: center;
+    margin: 2rem 0;
+    padding: 3rem 2rem;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    color: #8B5A00;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.hero p {
+    font-size: 1.3rem;
+    color: #6B4423;
+    margin-bottom: 2rem;
+}
+
+.hero-icon {
+    font-size: 4rem;
+    margin: 1rem 0;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+/* ============================================================================
+   CARDS & GRIDS
+   ============================================================================ */
+
+.dishes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.dish-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.dish-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 25px rgba(212, 165, 116, 0.3);
+}
+
+.dish-image {
+    font-size: 4rem;
+    text-align: center;
+    background: linear-gradient(135deg, #FFF8E7 0%, #FFE4C4 100%);
+    padding: 2rem;
+}
+
+.dish-info {
+    padding: 1.5rem;
+}
+
+.dish-info h3 {
+    color: #8B5A00;
+    margin-bottom: 0.5rem;
+}
+
+.dish-info p {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.dish-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price {
+    font-size: 1.5rem;
+    color: #D4A574;
+    font-weight: bold;
+}
+
+.category-badge {
+    background: #FFF3E0;
+    color: #8B5A00;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.chef-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.chef-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 25px rgba(212, 165, 116, 0.3);
+}
+
+.chef-image {
+    font-size: 6rem;
+    background: linear-gradient(135deg, #FFF8E7 0%, #FFE4C4 100%);
+    padding: 2rem;
+}
+
+.chef-info {
+    padding: 1.5rem;
+}
+
+.chef-info h3 {
+    color: #8B5A00;
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+}
+
+.chef-specialty {
+    color: #D4A574;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.chef-experience {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.chefs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+/* ============================================================================
+   TESTIMONIALS
+   ============================================================================ */
+
+.testimonials {
+    background: white;
+    border-radius: 8px;
+    padding: 2rem;
+    margin-top: 3rem;
+}
+
+.testimonials h2 {
+    font-size: 2rem;
+    color: #8B5A00;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.testimonial {
+    background: #F5F5F5;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #D4A574;
+}
+
+.stars {
+    color: #FFC107;
+    margin-bottom: 0.5rem;
+}
+
+.testimonial p {
+    color: #666;
+    font-style: italic;
+    margin-bottom: 1rem;
+}
+
+.testimonial-author {
+    font-weight: bold;
+    color: #8B5A00;
+}
+
+/* ============================================================================
+   PAGES & SECTIONS
+   ============================================================================ */
+
+.page-content {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 ;
+    padding: 2rem 4rem;
+}
+
+.about-page,
+.menu-page,
+.chefs-page,
+.contact-page,
+.reservation-page,
+.home-page {
+    padding: 3rem 2rem;
+}
+
+.about-header,
+.menu-header,
+.chefs-header,
+.contact-header,
+.reservation-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.about-header h1,
+.menu-header h1,
+.chefs-header h1,
+.contact-header h1,
+.reservation-header h1 {
+    font-size: 3rem;
+    color: #8B5A00;
+    margin-bottom: 1rem;
+}
+
+.subtitle {
+    color: #6B4423;
+    font-size: 1.1rem;
+    margin-top: 0.5rem;
+}
+
+/* ============================================================================
+   ABOUT PAGE
+   ============================================================================ */
+
+.about-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.about-content h2 {
+    color: #8B5A00;
+    margin-bottom: 1rem;
+    font-size: 1.8rem;
+}
+
+.about-content p {
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+.mission-values {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.card {
+    background: linear-gradient(135deg, #FFF8E7 0%, #FFE4C4 100%);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.card h3 {
+    color: #8B5A00;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.card ul {
+    list-style: none;
+}
+
+.card ul li {
+    color: #666;
+    margin-bottom: 0.5rem;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.card ul li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #D4A574;
+    font-weight: bold;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    text-align: center;
+    border-top: 2px solid #D4A574;
+    padding-top: 2rem;
+}
+
+.stat {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    color: #D4A574;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    color: #666;
+}
+
+/* ============================================================================
+   MENU PAGE
+   ============================================================================ */
+
+.category-filter {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 0.6rem 1.2rem;
+    border: 2px solid #D4A574;
+    background: white;
+    color: #8B5A00;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.filter-btn.active {
+    background: #D4A574;
+    color: white;
+    box-shadow: 0 4px 12px rgba(212, 165, 116, 0.3);
+}
+
+.filter-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* ============================================================================
+   CONTACT PAGE
+   ============================================================================ */
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.contact-form {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.contact-form h2 {
+    color: #8B5A00;
+    margin-bottom: 1.5rem;
+}
+
+.contact-info {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.info-card {
+    background: linear-gradient(135deg, #FFF8E7 0%, #FFE4C4 100%);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.info-card h3 {
+    color: #8B5A00;
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.info-card p {
+    color: #666;
+    margin-bottom: 0.3rem;
+}
+
+.map-placeholder {
+    background: linear-gradient(135deg, #ccc, #999);
+    border-radius: 8px;
+    padding: 4rem 2rem;
+    text-align: center;
+    color: white;
+    grid-column: 1 / -1;
+}
+
+.map-placeholder h3 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+/* ============================================================================
+   RESERVATION PAGE
+   ============================================================================ */
+
+.reservation-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+    margin-bottom: 2rem;
+}
+
+.reservation-form {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    color: #8B5A00;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 2px solid #D4A574;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    color: #333;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #8B5A00;
+    box-shadow: 0 0 8px rgba(139, 90, 0, 0.2);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.form-buttons button {
+    flex: 1;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.reservation-info {
+    display: grid;
+    gap: 1.5rem;
+}
+
+/* ============================================================================
+   ADMIN PANEL
+   ============================================================================ */
+
+.admin-page {
+    padding: 3rem 2rem;
+    background: #f5f5f5;
+}
+
+.admin-login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 80px);
+    padding: 2rem;
+}
+
+.login-box {
+    background: white;
+    padding: 3rem;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    max-width: 400px;
+    width: 100%;
+}
+
+.login-box h1 {
+    color: #DC2626;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+    border: 2px solid #DC2626;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 0.8rem;
+    background: #DC2626;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.login-box button:hover {
+    background: #991B1B;
+}
+
+.admin-header {
+    background: linear-gradient(135deg, #DC2626 0%, #FF6B6B 100%);
+    color: white;
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    border-radius: 4px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.admin-header h1 {
+    font-size: 1.8rem;
+}
+
+.logout-btn {
+    background: #4B5563;
+    color: white;
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    background: #3a4452;
+}
+
+.admin-tabs {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid #ddd;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    flex-wrap: wrap;
+}
+
+.admin-tab {
+    padding: 1rem 1.5rem;
+    background: none;
+    border: none;
+    color: #666;
+    font-weight: bold;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.admin-tab.active {
+    color: #DC2626;
+    border-bottom-color: #DC2626;
+}
+
+.admin-form {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.admin-form h3 {
+    color: #DC2626;
+    margin-bottom: 1.5rem;
+}
+
+.admin-item {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.admin-item-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.admin-item-actions button {
+    flex: 1;
+    padding: 0.6rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.edit-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;;
+}
+
+.edit-btn {
+    background: #e7f3ff;
+    color: #0d6efd;
+}
+
+.edit-btn:hover {
+    background:  #cfe2ff;
+}
+
+.delete-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px; /* curved edges */
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.delete-btn {
+    background: #ffe7e7;
+    color: #dc3545;
+}
+
+.delete-btn:hover {
+    background: #ffd1d1;
+}
+
+.message-item {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid #DC2626;
+}
+
+.message-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.message-name {
+    font-weight: bold;
+    color: #333;
+}
+
+.message-time {
+    font-size: 0.8rem;
+    color: #999;
+}
+
+/* ============================================================================
+   FOOTER
+   ============================================================================ */
+
+.footer {
+    background: linear-gradient(135deg, #8B5A00 0%, #6B4423 100%);
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 3rem;
+}
+
+/* ============================================================================
+   RESPONSIVE DESIGN
+   ============================================================================ */
+
+@media (max-width: 768px) {
+    .navbar > div {
+        gap: 0.5rem;
+    }
+
+    .nav-links {
+        gap: 1rem;
+    }
+
+    .nav-links a,
+    .nav-links button {
+        font-size: 0.9rem;
+        padding: 0.4rem 0.8rem;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .about-header h1,
+    .menu-header h1,
+    .chefs-header h1,
+    .contact-header h1,
+    .reservation-header h1 {
+        font-size: 2rem;
+    }
+
+    .contact-container,
+    .reservation-container {
+        grid-template-columns: 1fr;
+    }
+
+    .cta-buttons {
+        flex-direction: column;
+    }
+
+    .cta-buttons .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .dishes-grid,
+    .chefs-grid,
+    .mission-values {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-tabs {
+        overflow-x: auto;
+    }
+
+    .admin-tab {
+        padding: 0.8rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 0.8rem;
+    }
+
+    .navbar > div {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .navbar .logo {
+        font-size: 1.2rem;
+    }
+
+    .nav-links {
+        gap: 0.3rem;
+        width: 100%;
+    }
+
+    .nav-links a,
+    .nav-links button {
+        font-size: 0.8rem;
+        padding: 0.2rem 0.4rem;
+        flex: 1;
+        text-align: center;
+    }
+
+    .page-content {
+        padding: 1rem;
+    }
+
+    .about-page,
+    .menu-page,
+    .chefs-page,
+    .contact-page,
+    .reservation-page,
+    .home-page {
+        padding: 1.5rem 1rem;
+    }
+
+    .admin-form {
+        padding: 1rem;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 1.5rem;
+    }
+
+    .popular-dishes h2,
+    .menu-header h1 {
+        font-size: 2rem;
+    }
+
+    .reservation-info {
+        order: -1;
+        margin-bottom: 2rem;
+    }
+}
+
+/* ============================================================================
+   ANIMATIONS
+   ============================================================================ */
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page {
+    animation: slideIn 0.5s ease;
+}
+
+/*.navbar {*/
+/*    background: linear-gradient(90deg,#7a2f00,#a54b00);*/
+/*    padding: 14px 50px;*/
+/*    position: sticky;*/
+/*    top: 0;*/
+/*    z-index: 100;*/
+/*    box-shadow: 0 3px 15px rgba(0,0,0,.2);*/
+/*}*/
+
+/*.navbar-container{*/
+/*    max-width:1400px;*/
+/*    margin:auto;*/
+/*    display:flex;*/
+/*    justify-content:space-between;*/
+/*    align-items:center;*/
+/*}*/
+
+/*.logo{*/
+/*    font-size:32px;*/
+/*    font-weight:700;*/
+/*    color:white;*/
+/*}*/
+
+/*.nav-links{*/
+/*    display:flex;*/
+/*    gap:15px;*/
+/*}*/
+
+/*.nav-links button{*/
+/*    background:none;*/
+/*    border:none;*/
+/*    color:white;*/
+/*    padding:10px 18px;*/
+/*    border-radius:8px;*/
+/*    font-size:17px;*/
+/*    cursor:pointer;*/
+/*    transition:.3s;*/
+/*}*/
+
+/*.nav-links button:hover{*/
+/*    background:#c56b2b;*/
+/*}*/
+
+/*.nav-links button.active{*/
+/*    background:#d62828;*/
+/*}*/
+.popular-dishes {
+    margin: 3rem 0;
+}
+
+.popular-dishes h2 {
+    text-align: center;
+    color: #8B5A00;
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    width: 100%;
+}
+
+.reservation-page{
+
+    min-height:80vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    background:#fff8eb;
+
+}
+
+
+.reservation-page h1{
+
+    color:#8b5a00;
+    font-size:45px;
+
+}
+
+
+
+.reservation-page form{
+
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    width:400px;
+
+}
+
+
+.reservation-page input{
+
+    padding:15px;
+    border:1px solid #c89b5b;
+    border-radius:5px;
+    font-size:16px;
+
+}
+
+
+
+.reservation-page button{
+
+    padding:15px;
+    background:#c89b5b;
+    color:white;
+    border:none;
+    font-size:18px;
+    cursor:pointer;
+
+}
+
+section {
+    scroll-margin-top: 80px;
+}
