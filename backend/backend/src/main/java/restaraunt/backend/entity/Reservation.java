@@ -18,6 +18,8 @@ public class Reservation {
 
     private String name;
 
+    private String phone;
+
     private String date;
 
     private String time;
