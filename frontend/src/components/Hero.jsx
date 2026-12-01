@@ -1,21 +1,37 @@
-import React, { useContext } from 'react';
-import { RestaurantContext } from '../context/RestaurantContext';
+import React from 'react';
+import featured from '../assets/images/featured-image.png';
 
 function Hero() {
-    const { setCurrentPage } = useContext(RestaurantContext);
+    const scrollTo = (id) => {
+        document.getElementById(id)?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start',
+        });
+    };
 
     return (
-        <section className="hero">
-            <h1>Welcome to Cuisine</h1>
-            <p>Experience authentic flavors from around the world</p>
-            <div className="hero-icon">🍽️✨</div>
-            <div className="cta-buttons">
-                <button className="btn btn-primary" onClick={() => setCurrentPage('reservation')}>
-                    Make a Reservation
-                </button>
-                <button className="btn btn-secondary" onClick={() => setCurrentPage('menu')}>
-                    View Menu
-                </button>
+        <section
+            className="hero"
+            style={{ '--hero': `url(${featured})` }}
+        >
+            <div className="hero-copy">
+                <p className="eyebrow light">Est. 2010 · Culinary City</p>
+                <h1>Dinner, done with a little more care.</h1>
+                <p className="hero-lede">
+                    Wood-fired pizza, slow biryani, and a room that stays lively past dessert.
+                </p>
+                <div className="cta-buttons">
+                    <button className="btn btn-primary" onClick={() => scrollTo('reservation')}>
+                        Reserve a table
+                    </button>
+                    <button className="btn btn-ghost" onClick={() => scrollTo('menu')}>
+                        See the menu
+                    </button>
+                </div>
+            </div>
+            <div className="hero-meta">
+                <span>Open today · 11am – 10pm</span>
+                <span>123 Food Street</span>
             </div>
         </section>
     );

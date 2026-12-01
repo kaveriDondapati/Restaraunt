@@ -2,30 +2,20 @@ import React from 'react';
 
 function Chefcard({ chef }) {
     return (
-        <div className="chef-card">
-
+        <article className="chef-card">
             <div className="chef-image">
-                <img
-                    src={chef.image}
-                    alt={chef.name}
-                />
+                {chef.image ? (
+                    <img src={chef.image} alt={chef.name} />
+                ) : (
+                    <span className="chef-fallback">{chef.name?.charAt(0)}</span>
+                )}
             </div>
-
             <div className="chef-info">
-
                 <h3>{chef.name}</h3>
-
-                <div className="chef-specialty">
-                    {chef.specialty}
-                </div>
-
-                <div className="chef-experience">
-                    {chef.experience} years of experience
-                </div>
-
+                <p className="chef-specialty">{chef.specialty}</p>
+                <p className="chef-experience">{chef.experience} years in the kitchen</p>
             </div>
-
-        </div>
+        </article>
     );
 }
 

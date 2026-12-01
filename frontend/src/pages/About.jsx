@@ -3,48 +3,52 @@ import React from 'react';
 function About() {
     return (
         <div className="about-page">
-            <section className="about-header">
+            <div className="section-head">
+                <p className="eyebrow">The house</p>
                 <h1>About Cuisine</h1>
-                <div className="hero-icon"></div>
-            </section>
+                <p className="lede">A family dining room that grew up without losing the recipes.</p>
+            </div>
 
-            <section className="about-content">
-                <h2>Our Story</h2>
-                <p>Cuisine was founded in 2010 with a simple vision: to bring authentic flavors from around the world to our community. What started as a small family restaurant has grown into a beloved dining destination known for quality ingredients, innovative recipes, and exceptional service.</p>
-                <p>Our chef's passion for culinary excellence drives us to continuously evolve our menu while honoring traditional cooking methods and authentic recipes from Italy, India, the Middle East, and beyond.</p>
-            </section>
+            <div className="about-content">
+                <h2>Our story</h2>
+                <p>
+                    Cuisine opened in 2010 with one idea: cook the food we already made at home, and serve it to people who would stay for a second coffee. The room got bigger. The standard did not.
+                </p>
+                <p>
+                    The menu still moves between Italy, India, and the Middle East — wood fire, slow rice, and spice used the way the cooks learned it.
+                </p>
+            </div>
 
-            <section className="mission-values">
-                <div className="card">
-                    <h3>Our Mission</h3>
-                    <p>To create unforgettable dining experiences by serving exceptional food, providing warm hospitality, and building a community around the love of great cuisine.</p>
-                </div>
-                <div className="card">
-                    <h3>Our Values</h3>
+            <div className="mission-values">
+                <article className="card">
+                    <h3>The promise</h3>
+                    <p>Good ingredients, a table that is ready when you are, and cooking that tastes like someone meant it.</p>
+                </article>
+                <article className="card">
+                    <h3>What we keep</h3>
                     <ul>
-                        <li>Quality & Authenticity</li>
-                        <li>Customer Satisfaction</li>
-                        <li>Sustainable Practices</li>
-                        <li>Team Excellence</li>
-                        <li>Community Engagement</li>
+                        <li>Recipes we can stand behind</li>
+                        <li>A room that feels looked after</li>
+                        <li>Suppliers we know by name</li>
+                        <li>A kitchen that keeps learning</li>
                     </ul>
-                </div>
-            </section>
+                </article>
+            </div>
 
-            <section className="stats">
+            <div className="stats">
                 <div className="stat">
                     <div className="stat-number">15+</div>
-                    <div className="stat-label">Years of Excellence</div>
+                    <div className="stat-label">Years open</div>
                 </div>
                 <div className="stat">
-                    <div className="stat-number">50k+</div>
-                    <div className="stat-label">Happy Guests</div>
+                    <div className="stat-number">50k</div>
+                    <div className="stat-label">Guests served</div>
                 </div>
                 <div className="stat">
-                    <div className="stat-number">80+</div>
-                    <div className="stat-label">Menu Items</div>
+                    <div className="stat-number">3</div>
+                    <div className="stat-label">Kitchens, one pass</div>
                 </div>
-            </section>
+            </div>
         </div>
     );
 }

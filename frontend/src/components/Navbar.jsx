@@ -1,79 +1,75 @@
-import React, { useContext, useEffect} from 'react';
-import {Menu as MenuIcon, X, Home as HomeIcon, BookOpen, Users, Mail, ChefHat, Table} from 'lucide-react';
+import React, { useContext, useEffect } from 'react';
+import { Menu as MenuIcon, X } from 'lucide-react';
 import { RestaurantContext } from '../context/RestaurantContext';
 
-
 function Navbar() {
-    const {  currentPage,
+    const {
+        currentPage,
         setCurrentPage,
         activeSection,
         setActiveSection,
         isAdminLoggedIn,
         mobileMenuOpen,
-        setMobileMenuOpen } = useContext(RestaurantContext);
+        setMobileMenuOpen
+    } = useContext(RestaurantContext);
 
     const menuItems = [
-        { id: 'home', label: 'Home', icon: HomeIcon },
-        { id: 'about', label: 'About', icon: ChefHat },
-        { id: 'menu', label: 'Menu', icon: BookOpen },
-        { id: 'chefs', label: 'Chefs', icon: Users },
-        { id: 'reservation', label: 'Reservation', icon: Table },
-        { id: 'contact', label: 'Contact', icon: Mail },
+        { id: 'home', label: 'Home' },
+        { id: 'about', label: 'About' },
+        { id: 'menu', label: 'Menu' },
+        { id: 'chefs', label: 'Chefs' },
+        { id: 'reservation', label: 'Reserve' },
+        { id: 'contact', label: 'Contact' },
     ];
+
     useEffect(() => {
-        const sections = document.querySelectorAll("section[id]");
+        if (currentPage !== "home") {
+            return undefined;
+        }
+
+        const sectionIds = menuItems.map((item) => item.id);
+        let frame = 0;
 
         const handleScroll = () => {
-            const scrollPosition = window.scrollY + 150;
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(() => {
+                const marker = 120;
+                let currentSection = "home";
 
-            let currentSection = "home";
+                sectionIds.forEach((id) => {
+                    const section = document.getElementById(id);
+                    if (section && section.getBoundingClientRect().top <= marker) {
+                        currentSection = id;
+                    }
+                });
 
-            sections.forEach((section) => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.offsetHeight;
-
-                if (
-                    scrollPosition >= sectionTop &&
-                    scrollPosition < sectionTop + sectionHeight
-                ) {
-                    currentSection = section.id;
-                }
+                setActiveSection((prev) => (prev === currentSection ? prev : currentSection));
             });
-
-            setActiveSection(currentSection);
         };
 
-        window.addEventListener("scroll", handleScroll);
+        window.addEventListener("scroll", handleScroll, { passive: true });
         handleScroll();
 
         return () => {
+            cancelAnimationFrame(frame);
             window.removeEventListener("scroll", handleScroll);
         };
-    }, [setActiveSection]);
+    }, [currentPage, setActiveSection]);
 
     const handleNavClick = (page) => {
-
-        // Admin is separate page
         if (page === "admin") {
             setCurrentPage("admin");
             setMobileMenuOpen(false);
+            window.scrollTo({ top: 0, behavior: "smooth" });
             return;
         }
 
-
-        // If already on home page, scroll directly
         if (currentPage === "home") {
-
             document.getElementById(page)?.scrollIntoView({
                 behavior: "smooth",
                 block: "start"
             });
-
-        }
-
-        // If on another page, go home first then scroll
-        else {
-
+        } else {
             setCurrentPage("home");
 
             setTimeout(() => {
@@ -82,78 +78,59 @@ function Navbar() {
                     block: "start"
                 });
             }, 300);
-
         }
-
 
         setMobileMenuOpen(false);
     };
 
     return (
-        <nav className="bg-[#D4A574] text-white sticky top-0 z-50 shadow-md h-[72px]">
-            <div className="w-full h-full px-8  flex justify-between items-center">
-                <div className="flex items-center gap-3 cursor-pointer text-3xl font-extrabold tracking-wide hover:scale-105 transition-transform duration-300" onClick={() => handleNavClick('home')}>
-                    <span className="text-amber-300">🍽️</span> Cuisine
-                </div>
+        <nav className="navbar">
+            <div className="navbar-inner">
+                <button className="logo" onClick={() => handleNavClick('home')}>
+                    <span className="logo-mark" aria-hidden="true" />
+                    Cuisine
+                </button>
 
-                {/* Desktop Menu */}
-                <div className="hidden md:flex gap-8 items-center gap-8 ">
+                <div className="nav-links">
                     {menuItems.map(item => (
                         <button
                             key={item.id}
                             onClick={() => handleNavClick(item.id)}
-                            className={`relative flex items-center gap-2 px-2 py-2 font-medium transition-all duration-300
-${
-                                activeSection === item.id
-                                    ? 'text-yellow-300 border-b-2 border-yellow-300'
-                                    : 'text-white hover:text-yellow-300'
-                            }`}
+                            className={activeSection === item.id && currentPage === 'home' ? 'active' : ''}
                         >
-                            <item.icon size={18} />
                             {item.label}
                         </button>
                     ))}
                     <button
+                        className={`nav-admin ${currentPage === 'admin' ? 'active' : ''}`}
                         onClick={() => handleNavClick('admin')}
-                        className={`px-2 py-2 font-medium transition-all duration-300
-${
-                            currentPage === 'admin'
-                                ? 'text-yellow-300 border-b-2 border-yellow-300'
-                                : 'text-white hover:text-yellow-300'
-                        }`}
                     >
                         {isAdminLoggedIn ? 'Dashboard' : 'Admin'}
                     </button>
                 </div>
 
-                {/* Mobile Menu Button */}
                 <button
-                    className="md:hidden text-white"
+                    className="nav-toggle"
+                    aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
                     onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 >
-                    {mobileMenuOpen ? <X size={24} /> : <MenuIcon size={24} />}
+                    {mobileMenuOpen ? <X size={22} /> : <MenuIcon size={22} />}
                 </button>
             </div>
 
-            {/* Mobile Menu */}
             {mobileMenuOpen && (
-                <div className="md:hidden bg-orange-900 px-6 py-4 space-y-3 shadow-xl rounded-b-2xl">
+                <div className="mobile-menu">
                     {menuItems.map(item => (
                         <button
                             key={item.id}
                             onClick={() => handleNavClick(item.id)}
-                            className={`block w-full text-left px-4 py-3 rounded-xl font-medium transition-all ${
-                                currentPage === item.id ? 'bg-amber-700 font-bold' : 'hover:bg-amber-700'
-                            }`}
+                            className={activeSection === item.id ? 'active' : ''}
                         >
                             {item.label}
                         </button>
                     ))}
-                    <button
-                        onClick={() => handleNavClick('admin')}
-                        className="block w-full text-left px-4 py-2 rounded bg-amber-700 hover:bg-red-600"
-                    >
-                        Admin
+                    <button onClick={() => handleNavClick('admin')}>
+                        {isAdminLoggedIn ? 'Dashboard' : 'Admin'}
                     </button>
                 </div>
             )}

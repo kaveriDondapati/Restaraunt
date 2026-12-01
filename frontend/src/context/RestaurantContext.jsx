@@ -1,9 +1,20 @@
 import React, { createContext, useEffect, useState } from 'react';
-import pizza from "../assets/images/pizza.jpg";
- import burger from "../assets/images/burger.jpg";
- import biryani from "../assets/images/biryani.jpg";
-import cooldrinks from "../assets/images/cooldrinks.jpg";
-import desserts from "../assets/images/desserts.jpg";
+import margheritaPizza from "../assets/images/margherita-pizza.jpg";
+import pepperoniPizza from "../assets/images/pepperoni-pizza.jpg";
+import farmhousePizza from "../assets/images/farmhouse-pizza.jpg";
+import onionPizza from "../assets/images/onion-pizza.jpg";
+import hyderabadiBiryani from "../assets/images/hyderabadi-biryani.jpg";
+import chickenDumBiryani from "../assets/images/chicken-dum-biryani.jpg";
+import paneerBiryani from "../assets/images/paneer-biryani.jpg";
+import classicBurger from "../assets/images/classic-burger.jpg";
+import cheeseBurger from "../assets/images/cheese-burger.jpg";
+import chickenBurger from "../assets/images/chicken-burger.jpg";
+import coolDrinks from "../assets/images/cool-drinks.jpg";
+import mangoLassi from "../assets/images/mango-lassi.jpg";
+import limeSoda from "../assets/images/lime-soda.jpg";
+import chocolateDessert from "../assets/images/chocolate-dessert.jpg";
+import gulabJamun from "../assets/images/gulab-jamun.jpg";
+import chocolateBrownie from "../assets/images/chocolate-brownie.jpg";
 import Italian from "../assets/images/Italian.jpg";
 import Indian from "../assets/images/Indian.jpg";
 import Eastern1 from "../assets/images/Eastern1.jpg";
@@ -15,7 +26,6 @@ export const RestaurantProvider = ({ children }) => {
     const [currentPage, setCurrentPage] = useState('home');
     const [activeSection, setActiveSection] = useState('home');
     const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false);
-    const [adminPassword] = useState('admin123');
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     const [menuItems, setMenuItems] = useState([
@@ -25,7 +35,7 @@ export const RestaurantProvider = ({ children }) => {
             description: 'Fresh mozzarella, tomato, basil',
             price: 120,
             category: 'Pizza',
-            image: pizza,
+            image: margheritaPizza,
         },
         {
             id: 2,
@@ -33,7 +43,7 @@ export const RestaurantProvider = ({ children }) => {
             description: 'Fragrant basmati rice with tender meat',
             price: 150,
             category: 'Biryani',
-            image: biryani,
+            image: hyderabadiBiryani,
         },
         {
             id: 3,
@@ -41,7 +51,7 @@ export const RestaurantProvider = ({ children }) => {
             description: 'Beef patty, lettuce, tomato, special sauce',
             price: 90,
             category: 'Burger',
-            image: burger,
+            image: classicBurger,
         },
         {
             id: 4,
@@ -49,7 +59,7 @@ export const RestaurantProvider = ({ children }) => {
             description: 'Freshly squeezed, cold & refreshing',
             price: 30,
             category: 'Drinks',
-            image: cooldrinks,
+            image: coolDrinks,
         },
         {
             id: 5,
@@ -57,7 +67,95 @@ export const RestaurantProvider = ({ children }) => {
             description: 'Decadent layers with rich chocolate frosting',
             price: 100,
             category: 'Desserts',
-            image: desserts,
+            image: chocolateDessert,
+        },
+        {
+            id: 7,
+            name: 'Onion Pizza',
+            description: 'Caramelized onion and melted cheese',
+            price: 99,
+            category: 'Pizza',
+            image: onionPizza,
+        },
+        {
+            id: 8,
+            name: 'Pepperoni Pizza',
+            description: 'Spicy pepperoni, mozzarella, tomato sauce',
+            price: 180,
+            category: 'Pizza',
+            image: pepperoniPizza,
+        },
+        {
+            id: 9,
+            name: 'Farmhouse Pizza',
+            description: 'Capsicum, onion, mushroom, and sweet corn',
+            price: 160,
+            category: 'Pizza',
+            image: farmhousePizza,
+        },
+        {
+            id: 10,
+            name: 'Chicken Dum Biryani',
+            description: 'Slow-cooked chicken layered with saffron rice',
+            price: 220,
+            category: 'Biryani',
+            image: chickenDumBiryani,
+        },
+        {
+            id: 11,
+            name: 'Paneer Biryani',
+            description: 'Cottage cheese, mint, and basmati rice',
+            price: 170,
+            category: 'Biryani',
+            image: paneerBiryani,
+        },
+        {
+            id: 12,
+            name: 'Cheese Burger',
+            description: 'Melted cheddar, pickles, and a toasted bun',
+            price: 110,
+            category: 'Burger',
+            image: cheeseBurger,
+        },
+        {
+            id: 13,
+            name: 'Chicken Burger',
+            description: 'Crispy chicken, slaw, and house sauce',
+            price: 130,
+            category: 'Burger',
+            image: chickenBurger,
+        },
+        {
+            id: 14,
+            name: 'Mango Lassi',
+            description: 'Chilled yogurt blended with ripe mango',
+            price: 60,
+            category: 'Drinks',
+            image: mangoLassi,
+        },
+        {
+            id: 15,
+            name: 'Lime Soda',
+            description: 'Fresh lime, soda, and a pinch of salt',
+            price: 40,
+            category: 'Drinks',
+            image: limeSoda,
+        },
+        {
+            id: 16,
+            name: 'Gulab Jamun',
+            description: 'Warm milk dumplings in cardamom syrup',
+            price: 70,
+            category: 'Desserts',
+            image: gulabJamun,
+        },
+        {
+            id: 17,
+            name: 'Chocolate Brownie',
+            description: 'Fudgy brownie with a scoop of ice cream',
+            price: 90,
+            category: 'Desserts',
+            image: chocolateBrownie,
         },
     ]);
 
@@ -86,11 +184,22 @@ export const RestaurantProvider = ({ children }) => {
     ]);
 
     const imageMap = {
-        "pizza.jpg": pizza,
-        "burger.jpg": burger,
-        "biryani.jpg": biryani,
-        "cooldrinks.jpg": cooldrinks,
-        "desserts.jpg": desserts,
+        "margherita-pizza.jpg": margheritaPizza,
+        "pepperoni-pizza.jpg": pepperoniPizza,
+        "farmhouse-pizza.jpg": farmhousePizza,
+        "onion-pizza.jpg": onionPizza,
+        "hyderabadi-biryani.jpg": hyderabadiBiryani,
+        "chicken-dum-biryani.jpg": chickenDumBiryani,
+        "paneer-biryani.jpg": paneerBiryani,
+        "classic-burger.jpg": classicBurger,
+        "cheese-burger.jpg": cheeseBurger,
+        "chicken-burger.jpg": chickenBurger,
+        "cool-drinks.jpg": coolDrinks,
+        "mango-lassi.jpg": mangoLassi,
+        "lime-soda.jpg": limeSoda,
+        "chocolate-dessert.jpg": chocolateDessert,
+        "gulab-jamun.jpg": gulabJamun,
+        "chocolate-brownie.jpg": chocolateBrownie,
     };
     useEffect(() => {
         const fetchMenuItems = async () => {
@@ -126,17 +235,112 @@ export const RestaurantProvider = ({ children }) => {
     const [reservations, setReservations] = useState([]);
 
     // Menu Item Functions
-    const addMenuItem = (item) => {
-        const newItem = { ...item, id: Math.max(...menuItems.map(i => i.id), 0) + 1 };
-        setMenuItems([...menuItems, newItem]);
+    const addMenuItem = async (item) => {
+        try {
+            const response = await fetch("http://localhost:8080/api/menu", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name: item.name,
+                    description: item.description,
+                    price: item.price,
+                    category: item.category,
+                    image: item.image
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error("Failed to add menu item");
+            }
+
+            const savedItem = await response.json();
+
+            const itemWithImage = {
+                ...savedItem,
+                image: imageMap[savedItem.image] || savedItem.image
+            };
+
+            setMenuItems(prevItems => [...prevItems, itemWithImage]);
+
+            alert("Menu item added successfully!");
+
+        } catch (error) {
+            console.error("Error adding menu item:", error);
+            alert("Failed to add menu item");
+        }
     };
 
-    const updateMenuItem = (id, updatedItem) => {
-        setMenuItems(menuItems.map(item => (item.id === id ? { ...updatedItem, id } : item)));
+
+    const updateMenuItem = async (id, updatedItem) => {
+        try {
+            const response = await fetch(
+                `http://localhost:8080/api/menu/${id}`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name: updatedItem.name,
+                        description: updatedItem.description,
+                        price: updatedItem.price,
+                        category: updatedItem.category,
+                        image: updatedItem.image
+                    })
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Failed to update menu item");
+            }
+
+            const savedItem = await response.json();
+
+            const itemWithImage = {
+                ...savedItem,
+                image: imageMap[savedItem.image] || savedItem.image
+            };
+
+            setMenuItems(prevItems =>
+                prevItems.map(item =>
+                    item.id === id ? itemWithImage : item
+                )
+            );
+
+            alert("Menu item updated successfully!");
+
+        } catch (error) {
+            console.error("Error updating menu item:", error);
+            alert("Failed to update menu item");
+        }
     };
 
-    const deleteMenuItem = (id) => {
-        setMenuItems(menuItems.filter(item => item.id !== id));
+
+    const deleteMenuItem = async (id) => {
+        try {
+            const response = await fetch(
+                `http://localhost:8080/api/menu/${id}`,
+                {
+                    method: "DELETE"
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Failed to delete menu item");
+            }
+
+            setMenuItems(prevItems =>
+                prevItems.filter(item => item.id !== id)
+            );
+
+            alert("Menu item deleted successfully!");
+
+        } catch (error) {
+            console.error("Error deleting menu item:", error);
+            alert("Failed to delete menu item");
+        }
     };
 
     // Chef Functions
@@ -201,8 +405,7 @@ export const RestaurantProvider = ({ children }) => {
         isAdminLoggedIn,
         setIsAdminLoggedIn,
         mobileMenuOpen,
-        setMobileMenuOpen,
-        adminPassword
+        setMobileMenuOpen
     };
 
     return (

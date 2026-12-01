@@ -27,6 +27,38 @@ function Admin() {
     const [adminTab, setAdminTab] = useState('menu');
     const [showForm, setShowForm] = useState(false);
     const [editingId, setEditingId] = useState(null);
+    const [reservations, setReservations] = useState([]);
+    const [contactMessages, setContactMessages] = useState([]);
+
+    useEffect(() => {
+        fetch('http://localhost:8080/api/reservations')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Failed to fetch reservations');
+                }
+                return response.json();
+            })
+            .then(data => {
+                setReservations(data);
+            })
+            .catch(error => {
+                console.error('Error fetching reservations:', error);
+            });
+
+        fetch('http://localhost:8080/api/contact')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Failed to fetch messages');
+                }
+                return response.json();
+            })
+            .then(data => {
+                setContactMessages(data);
+            })
+            .catch(error => {
+                console.error('Error fetching messages:', error);
+            });
+    }, []);
 
     const [menuForm, setMenuForm] = useState({
         name: '',
@@ -93,9 +125,12 @@ function Admin() {
     return (
         <div className="admin-page">
             <div className="admin-header">
-                <h1>Admin Dashboard</h1>
+                <div>
+                    <p className="eyebrow light">Kitchen desk</p>
+                    <h1>Dashboard</h1>
+                </div>
                 <button className="logout-btn" onClick={handleLogout}>
-                    <LogOut size={18} /> Logout
+                    <LogOut size={18} /> Log out
                 </button>
             </div>
 
@@ -129,8 +164,8 @@ function Admin() {
             {/* Menu Management */}
             {adminTab === 'menu' && (
                 <div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-                        <h2 style={{ fontSize: '1.875rem', fontWeight: 'bold', color: '#DC2626' }}>Menu Items</h2>
+                    <div className="admin-toolbar">
+                        <h2 className="admin-section-title">Menu items</h2>
                         <button
                             onClick={() => {
                                 setShowForm(!showForm);
@@ -138,16 +173,15 @@ function Admin() {
                                 setMenuForm({ name: '', description: '', price: '', category: 'Pizza', image: '🍕' });
                             }}
                             className="btn btn-primary"
-                            style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}
                         >
-                            <Plus size={20} /> Add Item
+                            <Plus size={18} /> Add item
                         </button>
                     </div>
 
                     {showForm && (
                         <form onSubmit={handleSaveMenuItem} className="admin-form">
-                            <h3>{editingId ? 'Edit' : 'Add'} Menu Item</h3>
-                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
+                            <h3>{editingId ? 'Edit' : 'Add'} menu item</h3>
+                            <div className="form-grid">
                                 <div className="form-group">
                                     <label>Item Name</label>
                                     <input type="text" value={menuForm.name} onChange={(e) => setMenuForm({ ...menuForm, name: e.target.value })} required />
@@ -167,42 +201,30 @@ function Admin() {
                                     </select>
                                 </div>
                                 <div className="form-group">
-                                    <label>Logo</label>
-                                    <input type="text" value={menuForm.image} onChange={(e) => setMenuForm({ ...menuForm, image: e.target.value })} />
+                                    <label>Image</label>
+                                    <input type="url" value={menuForm.image} onChange={(e) => setMenuForm({ ...menuForm, image: e.target.value })} />
                                 </div>
                             </div>
                             <div className="form-group">
                                 <label>Description</label>
                                 <textarea value={menuForm.description} onChange={(e) => setMenuForm({ ...menuForm, description: e.target.value })} required></textarea>
                             </div>
-                            <div style={{ display: 'flex', gap: '1rem' }}>
-                                <button type="submit" className="btn btn-primary" style={{ flex: 1 }}>Save Item</button>
-                                <button type="button" className="btn btn-secondary" style={{ flex: 1 }} onClick={() => { setShowForm(false); setEditingId(null); }}>Cancel</button>
+                            <div className="form-actions">
+                                <button type="submit" className="btn btn-primary">Save item</button>
+                                <button type="button" className="btn btn-secondary" onClick={() => { setShowForm(false); setEditingId(null); }}>Cancel</button>
                             </div>
                         </form>
                     )}
 
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1.5rem' }}>
+                    <div className="admin-grid">
                         {menuItems.map(item => (
                             <div key={item.id} className="admin-item">
-                                {/*<div style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>{item.image}</div>*/}
-                                <div style={{ marginBottom: '0.5rem' }}>
-                                    <img
-                                        src={item.image}
-                                        alt={item.name}
-                                        style={{
-                                            width: '100%',
-                                            height: '180px',
-                                            objectFit: 'cover',
-                                            borderRadius: '8px'
-                                        }}
-                                    />
-                                </div>
-                                <h3 style={{ color: '#8B5A00' }}>{item.name}</h3>
-                                <p style={{ color: '#666', fontSize: '0.9rem', marginBottom: '0.5rem' }}>{item.description}</p>
-                                <p style={{ color: '#D4A574', fontWeight: 'bold' }}>₹{item.price.toFixed(2)} • {item.category}</p>
-                                <div style={{ display: 'flex', gap: '0.5rem', marginTop: '1rem' }}>
-                                    <button className="edit-btn" onClick={() => handleEditMenuItem(item)}><Edit2 size={16} />Edit</button>
+                                <img className="admin-thumb" src={item.image} alt={item.name} />
+                                <h3>{item.name}</h3>
+                                <p className="admin-muted">{item.description}</p>
+                                <p className="admin-price">₹{Number(item.price).toFixed(0)} · {item.category}</p>
+                                <div className="admin-item-actions">
+                                    <button className="edit-btn" onClick={() => handleEditMenuItem(item)}><Edit2 size={16} /> Edit</button>
                                     <button className="delete-btn" onClick={() => deleteMenuItem(item.id)}><Trash2 size={16} /> Delete</button>
                                 </div>
                             </div>
@@ -214,8 +236,8 @@ function Admin() {
             {/* Chefs Management */}
             {adminTab === 'chefs' && (
                 <div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-                        <h2 style={{ fontSize: '1.875rem', fontWeight: 'bold', color: '#DC2626' }}>Chefs</h2>
+                    <div className="admin-toolbar">
+                        <h2 className="admin-section-title">Chefs</h2>
                         <button
                             onClick={() => {
                                 setShowForm(!showForm);
@@ -223,16 +245,15 @@ function Admin() {
                                 setChefForm({ name: '', experience: '', specialty: '', image: '👨‍🍳' });
                             }}
                             className="btn btn-primary"
-                            style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}
                         >
-                            <Plus size={20} /> Add Chef
+                            <Plus size={18} /> Add chef
                         </button>
                     </div>
 
                     {showForm && (
                         <form onSubmit={handleSaveChef} className="admin-form">
                             <h3>{editingId ? 'Edit' : 'Add'} Chef</h3>
-                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
+                            <div className="form-grid">
                                 <div className="form-group">
                                     <label>Chef Name</label>
                                     <input type="text" value={chefForm.name} onChange={(e) => setChefForm({ ...chefForm, name: e.target.value })} required />
@@ -250,33 +271,23 @@ function Admin() {
                                     <input type="text" value={chefForm.image} onChange={(e) => setChefForm({ ...chefForm, image: e.target.value })} />
                                 </div>
                             </div>
-                            <div style={{ display: 'flex', gap: '1rem' }}>
-                                <button type="submit" className="btn btn-primary" style={{ flex: 1 }}>Save Chef</button>
-                                <button type="button" className="btn btn-secondary" style={{ flex: 1 }} onClick={() => { setShowForm(false); setEditingId(null); }}>Cancel</button>
+                            <div className="form-actions">
+                                <button type="submit" className="btn btn-primary">Save chef</button>
+                                <button type="button" className="btn btn-secondary" onClick={() => { setShowForm(false); setEditingId(null); }}>Cancel</button>
                             </div>
                         </form>
                     )}
 
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1.5rem' }}>
+                    <div className="admin-grid">
                         {chefs.map(chef => (
                             <div key={chef.id} className="admin-item">
-                                {/*<div style={{ fontSize: '3rem', marginBottom: '0.5rem', textAlign: 'center' }}>{chef.image}</div>*/}
-                                <img
-                                    src={chef.image}
-                                    alt={chef.name}
-                                    style={{
-                                        width: '100%',
-                                        height: '200px',
-                                        objectFit: 'cover',
-                                        borderRadius: '8px'
-                                    }}
-                                />
-                                <h3 style={{ color: '#8B5A00', textAlign: 'center' }}>{chef.name}</h3>
-                                <p style={{ color: '#D4A574', fontWeight: 'bold', textAlign: 'center' }}>{chef.specialty}</p>
-                                <p style={{ color: '#666', textAlign: 'center', fontSize: '0.9rem' }}>{chef.experience} years experience</p>
-                                <div style={{ display: 'flex', gap: '0.5rem', marginTop: '1rem' }}>
-                                    <button className="edit-btn" onClick={() => handleEditChef(chef)}>Edit</button>
-                                    <button className="delete-btn" onClick={() => deleteChef(chef.id)}>Delete</button>
+                                <img className="admin-thumb" src={chef.image} alt={chef.name} />
+                                <h3>{chef.name}</h3>
+                                <p className="admin-price">{chef.specialty}</p>
+                                <p className="admin-muted">{chef.experience} years experience</p>
+                                <div className="admin-item-actions">
+                                    <button className="edit-btn" onClick={() => handleEditChef(chef)}><Edit2 size={16} /> Edit</button>
+                                    <button className="delete-btn" onClick={() => deleteChef(chef.id)}><Trash2 size={16} /> Delete</button>
                                 </div>
                             </div>
                         ))}
@@ -287,27 +298,26 @@ function Admin() {
             {/* Reservations */}
             {adminTab === 'reservations' && (
                 <div>
-                    <h2 style={{ fontSize: '1.875rem', fontWeight: 'bold', color: '#DC2626', marginBottom: '2rem' }}>Reservations</h2>
+                    <h2 className="admin-section-title">Reservations</h2>
                     {reservations.length === 0 ? (
-                        <p style={{ textAlign: 'center', color: '#999' }}>No reservations yet</p>
+                        <p className="empty-state">No reservations yet.</p>
                     ) : (
-                        <div style={{ display: 'grid', gap: '1.5rem' }}>
+                        <div className="message-list">
                             {reservations.map(res => (
-                                <div key={res.id} className="message-item">
-                                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-                                        <span style={{ fontWeight: 'bold', color: '#333' }}>{res.name}</span>
-                                        <span style={{ fontSize: '0.8rem', color: '#999' }}>{res.timestamp}</span>
+                                <article key={res.id} className="message-item">
+                                    <div className="message-header">
+                                        <span className="message-name">{res.name}</span>
+                                        <span className="message-time">{res.timestamp}</span>
                                     </div>
-                                    <div style={{ color: '#666', fontSize: '0.9rem', marginBottom: '0.5rem' }}>📧 {res.email}</div>
-                                    <div style={{ color: '#666', fontSize: '0.9rem', marginBottom: '0.5rem' }}>📞 {res.phone}</div>
-                                    <div style={{ background: '#f9f9f9', padding: '0.8rem', borderRadius: '4px', marginTop: '0.5rem', fontSize: '0.9rem' }}>
-                                        <p><strong>📅 Date:</strong> {res.date}</p>
-                                        <p><strong>🕐 Time:</strong> {res.time}</p>
-                                        <p><strong>👥 Guests:</strong> {res.guests}</p>
-                                        <p><strong>🪑 Table No:</strong> {res.tableNo}</p>
-                                        {res.specialRequests && <p><strong>📝 Special Requests:</strong> {res.specialRequests}</p>}
+                                    <div className="detail-box">
+                                        <p><strong>Phone</strong> {res.phone}</p>
+                                        <p><strong>Date</strong> {res.date}</p>
+                                        <p><strong>Time</strong> {res.time}</p>
+                                        <p><strong>Guests</strong> {res.capacity}</p>
+                                        <p><strong>Table</strong> {res.tableNo}</p>
+                                        {res.specialRequests && <p><strong>Notes</strong> {res.specialRequests}</p>}
                                     </div>
-                                </div>
+                                </article>
                             ))}
                         </div>
                     )}
@@ -317,20 +327,20 @@ function Admin() {
             {/* Messages */}
             {adminTab === 'messages' && (
                 <div>
-                    <h2 style={{ fontSize: '1.875rem', fontWeight: 'bold', color: '#DC2626', marginBottom: '2rem' }}>Contact Messages</h2>
+                    <h2 className="admin-section-title">Messages</h2>
                     {contactMessages.length === 0 ? (
-                        <p style={{ textAlign: 'center', color: '#999' }}>No messages yet</p>
+                        <p className="empty-state">No messages yet.</p>
                     ) : (
-                        <div style={{ display: 'grid', gap: '1.5rem' }}>
+                        <div className="message-list">
                             {contactMessages.map(msg => (
-                                <div key={msg.id} className="message-item">
-                                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-                                        <span style={{ fontWeight: 'bold', color: '#333' }}>{msg.name}</span>
-                                        <span style={{ fontSize: '0.8rem', color: '#999' }}>{msg.timestamp}</span>
+                                <article key={msg.id} className="message-item">
+                                    <div className="message-header">
+                                        <span className="message-name">{msg.name}</span>
+                                        <span className="message-time">{msg.timestamp}</span>
                                     </div>
-                                    <div style={{ color: '#666', fontSize: '0.9rem', marginBottom: '0.5rem' }}>{msg.email}</div>
-                                    <div style={{ color: '#555' }}>{msg.message}</div>
-                                </div>
+                                    <p className="admin-muted">{msg.email}</p>
+                                    <p>{msg.message}</p>
+                                </article>
                             ))}
                         </div>
                     )}

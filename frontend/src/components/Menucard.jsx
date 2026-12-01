@@ -1,26 +1,24 @@
 import React from 'react';
 
 function Menucard({ dish }) {
-    return (
-        <div className="dish-card">
-            <div className="dish-image">
-                <img
-                    src={dish.image}
-                    alt={dish.name}
-                    className="w-full h-48 object-cover rounded-lg"
-                />
-            </div>
+    const price = Number(dish.price);
 
+    return (
+        <article className="dish-card">
+            <div className="dish-image">
+                <img src={dish.image} alt={dish.name} />
+            </div>
             <div className="dish-info">
+                <span className="category-badge">{dish.category}</span>
                 <h3>{dish.name}</h3>
                 <p>{dish.description}</p>
-
                 <div className="dish-footer">
-                    <span className="price">₹{dish.price.toFixed(1)}</span>
-                    <span className="category-badge">{dish.category}</span>
+                    <span className="price">
+                        ₹{Number.isFinite(price) ? price.toFixed(0) : dish.price}
+                    </span>
                 </div>
             </div>
-        </div>
+        </article>
     );
 }
 

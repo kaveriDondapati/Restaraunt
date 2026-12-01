@@ -1,27 +1,40 @@
-import React, { useContext } from 'react';
+import React, { useContext, useState } from 'react';
 import { RestaurantContext, RestaurantProvider } from './context/RestaurantContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import Menu from './pages/Menu';
 import Admin from './pages/Admin';
+import ResetPassword from './pages/ResetPassword';
 import './App.css';
 import Reservation1 from "./pages/Reservation1.jsx";
 
 function AppContent() {
-  const { currentPage } = useContext(RestaurantContext);
+  const { currentPage, setCurrentPage } = useContext(RestaurantContext);
+  const [resetToken, setResetToken] = useState(
+      () => new URLSearchParams(window.location.search).get('reset')
+  );
+
+  const leaveReset = () => {
+      window.history.replaceState({}, '', window.location.pathname);
+      setResetToken(null);
+      setCurrentPage('admin');
+  };
 
   return (
       <div className="app-wrapper">
         <Navbar />
         <main className="main-content">
-            {currentPage === "home" && <Home />}
-
-            {currentPage === "reservation" && <Reservation1 />}
-
-            {currentPage === "menu" && <Menu />}
-
-            {currentPage === "admin" && <Admin />}
+            {resetToken ? (
+                <ResetPassword token={resetToken} onDone={leaveReset} />
+            ) : (
+                <>
+                    {currentPage === "home" && <Home />}
+                    {currentPage === "reservation" && <Reservation1 />}
+                    {currentPage === "menu" && <Menu />}
+                    {currentPage === "admin" && <Admin />}
+                </>
+            )}
         </main>
         <Footer />
       </div>

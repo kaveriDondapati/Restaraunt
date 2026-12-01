@@ -1,14 +1,17 @@
 import React, { useState } from "react";
-// import "./Reservation1.css";
+
+const emptyReservation = {
+    name: "",
+    phone: "",
+    date: "",
+    time: "",
+    tableNo: "",
+    capacity: ""
+};
 
 function Reservation() {
-    const [reservation, setReservation] = useState({
-        name: "",
-        date: "",
-        time: "",
-        tableNo: "",
-        capacity: ""
-    });
+    const [reservation, setReservation] = useState(emptyReservation);
+    const [status, setStatus] = useState(null);
 
     const handleChange = (e) => {
         setReservation({
@@ -19,6 +22,7 @@ function Reservation() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setStatus(null);
 
         try {
             const response = await fetch(
@@ -36,82 +40,127 @@ function Reservation() {
                 throw new Error("Reservation failed");
             }
 
-            const data = await response.json();
-
-            console.log("Saved reservation:", data);
-
-            alert("Table Reserved Successfully!");
-
-            setReservation({
-                name: "",
-                date: "",
-                time: "",
-                tableNo: "",
-                capacity: ""
-            });
-
+            setStatus('success');
+            setReservation(emptyReservation);
         } catch (error) {
             console.error("Reservation error:", error);
-            alert("Failed to reserve table");
+            setStatus('error');
         }
     };
 
     return (
         <div className="reservation-page">
+            <div className="reservation-layout">
+                <div className="reservation-aside">
+                    <p className="eyebrow">Reservations</p>
+                    <h1>Hold a table</h1>
+                    <p className="lede">
+                        Tell us when you’re coming. We’ll keep the seats and confirm by phone.
+                    </p>
+                    <ul className="aside-list">
+                        <li>Parties of eight or more, call the restaurant.</li>
+                        <li>We hold tables for 15 minutes past the booking.</li>
+                        <li>Weekends fill up — book the day before if you can.</li>
+                    </ul>
+                </div>
 
-            <h1>Make a Reservation</h1>
+                <form className="reserve-form" onSubmit={handleSubmit}>
+                    {status === 'success' && (
+                        <p className="form-banner success" role="status">
+                            Table reserved. We’ll see you then.
+                        </p>
+                    )}
+                    {status === 'error' && (
+                        <p className="form-banner error" role="alert">
+                            We couldn’t save that booking. Please try again.
+                        </p>
+                    )}
 
-            <form onSubmit={handleSubmit}>
+                    <div className="form-group">
+                        <label htmlFor="reserveName">Name</label>
+                        <input
+                            id="reserveName"
+                            type="text"
+                            name="name"
+                            placeholder="Your name"
+                            value={reservation.name}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
 
-                <input
-                    type="text"
-                    name="name"
-                    placeholder="Your Name"
-                    value={reservation.name}
-                    onChange={handleChange}
-                    required
-                />
+                    <div className="form-group">
+                        <label htmlFor="reservePhone">Phone</label>
+                        <input
+                            id="reservePhone"
+                            type="tel"
+                            name="phone"
+                            value={reservation.phone}
+                            onChange={handleChange}
+                            placeholder="Phone number"
+                            required
+                        />
+                    </div>
 
-                <input
-                    type="date"
-                    name="date"
-                    value={reservation.date}
-                    onChange={handleChange}
-                    required
-                />
+                    <div className="form-row">
+                        <div className="form-group">
+                            <label htmlFor="reserveDate">Date</label>
+                            <input
+                                id="reserveDate"
+                                type="date"
+                                name="date"
+                                value={reservation.date}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
+                        <div className="form-group">
+                            <label htmlFor="reserveTime">Time</label>
+                            <input
+                                id="reserveTime"
+                                type="time"
+                                name="time"
+                                value={reservation.time}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
+                    </div>
 
-                <input
-                    type="time"
-                    name="time"
-                    value={reservation.time}
-                    onChange={handleChange}
-                    required
-                />
+                    <div className="form-row">
+                        <div className="form-group">
+                            <label htmlFor="reserveTable">Table number</label>
+                            <input
+                                id="reserveTable"
+                                type="number"
+                                name="tableNo"
+                                placeholder="12"
+                                min="1"
+                                value={reservation.tableNo}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
+                        <div className="form-group">
+                            <label htmlFor="reserveCapacity">Guests</label>
+                            <input
+                                id="reserveCapacity"
+                                type="number"
+                                name="capacity"
+                                placeholder="2"
+                                min="1"
+                                value={reservation.capacity}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
+                    </div>
 
-                <input
-                    type="number"
-                    name="tableNo"
-                    placeholder="Table Number"
-                    value={reservation.tableNo}
-                    onChange={handleChange}
-                    required
-                />
-
-                <input
-                    type="number"
-                    name="capacity"
-                    placeholder="No. of Persons"
-                    value={reservation.capacity}
-                    onChange={handleChange}
-                    required
-                />
-
-                <button type="submit">
-                    Reserve Table
-                </button>
-
-            </form>
-
+                    <button type="submit" className="btn btn-primary">
+                        Reserve table
+                    </button>
+                </form>
+            </div>
         </div>
     );
 }
