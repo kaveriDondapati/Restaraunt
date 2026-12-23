@@ -1,0 +1,26 @@
+services:
+  database:
+    image: postgres:16
+    container_name: restaraunt_db
+    environment:
+      POSTGRES_DB: restaraunt
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  backend:
+    build: ./backend/backend
+    container_name: restaurant_backend
+    ports:
+      - "8080:8080"
+    depends_on:
+      - database
+  frontend:
+    build: ./frontend
+    container_name: restaurant_frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
