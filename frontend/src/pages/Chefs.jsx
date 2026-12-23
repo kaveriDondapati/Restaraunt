@@ -3,7 +3,7 @@ import Chefcard from '../components/Chefcard';
 import { RestaurantContext } from '../context/RestaurantContext';
 
 import Italian from "../assets/images/Italian.jpg";
-import Indian from "../assets/images/Indian.jpg";
+import indian from "../assets/images/indian.jpg";
 import Eastern1 from "../assets/images/Eastern1.jpg";
 
 function Chefs() {
@@ -12,7 +12,7 @@ function Chefs() {
 
     const imageMap = {
         "Italian.jpg": Italian,
-        "Indian.jpg": Indian,
+        "indian.jpg": indian,
         "Eastern1.jpg": Eastern1
     };
 

@@ -16,7 +16,7 @@ import chocolateDessert from "../assets/images/chocolate-dessert.jpg";
 import gulabJamun from "../assets/images/gulab-jamun.jpg";
 import chocolateBrownie from "../assets/images/chocolate-brownie.jpg";
 import Italian from "../assets/images/Italian.jpg";
-import Indian from "../assets/images/Indian.jpg";
+import indian from "../assets/images/indian.jpg";
 import Eastern1 from "../assets/images/Eastern1.jpg";
 
 
@@ -172,7 +172,7 @@ export const RestaurantProvider = ({ children }) => {
             name: 'Chef Amir',
             experience: 12,
             specialty: 'Indian Cuisine',
-            image: Indian,
+            image: indian,
         },
         {
             id: 3,

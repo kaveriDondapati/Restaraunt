@@ -36,7 +36,7 @@ jobs:
       - name: Build backend
         working-directory: backend/backend
         env:
-          SPRING_DATASOURCE_URL: jdbc://postgresql:5432/restaraunt_db
+          SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/restaraunt_db
           SPRING_DARASOURCE_USERNAME: postgres
           SPRING_DATASOURCE_PASSWORD: postgres
         run: |
