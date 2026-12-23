@@ -45,7 +45,7 @@ jobs:
       - name: Upload backend JAR
         uses: actions/upload-artifact@v4
         with:
-          name: backend.jar
+          name: backend-jar
           path: backend/backend/target/backend-0.0.1-SNAPSHOT.jar
   frontend-build:
     name: Build React Frontend
@@ -110,7 +110,7 @@ jobs:
           context: ./frontend
           file: ./frontend/Dockerfile
           push: true
-          tags: |
+          tag: |
             ${{ steps.images.outputs.frontend }}:latest
             ${{ steps.images.outputs.frontend }}:${{ github.sha }}
 
