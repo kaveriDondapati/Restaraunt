@@ -2,8 +2,11 @@
 pipeline {
     agent any
 
-    stages {
+    environment {
+        COMPOSE_PROJECT_NAME = 'restarauntpage'
+    }
 
+    stages {
         stage('Checkout') {
             steps {
                 checkout scm
