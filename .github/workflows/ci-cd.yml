@@ -10,6 +10,20 @@ jobs:
   backend-build:
     name: Build Spring Boot Backend
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: restaraunt_db
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d restaurant_db"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -19,8 +33,12 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - name: Buikd backend
+      - name: Build backend
         working-directory: backend/backend
+        env:
+          SPRING_DATASOURCE_URL: jdbc://postgresql:5432/restaraunt_db
+          SPRING_DARASOURCE_USERNAME: postgres
+          SPRING_DATASOURCE_PASSWORD: postgres
         run: |
           chmod +x mvnw
           ./mvnw -B clean verify
