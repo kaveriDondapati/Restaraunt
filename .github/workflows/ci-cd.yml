@@ -101,7 +101,7 @@ jobs:
         with:
           context: ./backend/backend
           push: true
-          tag: |
+          tags: |
             ${{ steps.images.outputs.backend }}:latest
             ${{ steps.images.outputs.backend }}:${{ github.sha }}
       - name: Build and Push frontend image
@@ -110,7 +110,7 @@ jobs:
           context: ./frontend
           file: ./frontend/Dockerfile
           push: true
-          tag: |
+          tags: |
             ${{ steps.images.outputs.frontend }}:latest
             ${{ steps.images.outputs.frontend }}:${{ github.sha }}
 
